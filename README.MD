@@ -17,6 +17,11 @@ Dashboard MotoCare mencakup dashboard kondisi kendaraan dan Program Prioritas. H
 
 Alur request Program Prioritas MVC: browser → `program-prioritas-mvc.php` → `ProgramController` → `ProgramModel` → MySQL.
 
+Implementasi Task 01 memindahkan proses index, tambah, ubah, dan hapus data ke `Controller/ProgramController.php`. Implementasi Task 02 menambahkan validasi pada proses tambah dan ubah:
+
+- `nama` wajib diisi dan maksimal 120 karakter.
+- `deskripsi` wajib diisi dan maksimal 2.000 karakter.
+
 ## Database Program MotoCare
 
 Pastikan MySQL aktif dan PHP memiliki ekstensi `pdo_mysql`. Secara default aplikasi memakai host `127.0.0.1`, port `3306`, database `motocare`, user `root`, dan password kosong. Atur environment variable berikut sebelum menjalankan migration/server jika konfigurasi lokal berbeda:
@@ -95,3 +100,16 @@ CREATE DATABASE motocare_laravel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_c
 ```
 
 Buka `http://127.0.0.1:8000` untuk halaman program. Untuk memverifikasi CRUD, jalankan `php artisan test` dari folder `laravel-app`.
+
+## RESTful Program API
+
+Aplikasi Laravel juga menyediakan REST API program pada prefix `/api/programs`:
+
+- `GET /api/programs` — mengambil semua program.
+- `POST /api/programs` — membuat program baru.
+- `GET /api/programs/{id}` — mengambil satu program.
+- `PUT /api/programs/{id}` — mengganti seluruh data program.
+- `PATCH /api/programs/{id}` — mengubah sebagian data program.
+- `DELETE /api/programs/{id}` — menghapus program.
+
+Data `nama` wajib dan maksimal 120 karakter. Data `deskripsi` wajib dan maksimal 2000 karakter. Request tidak valid menghasilkan status HTTP `422` beserta daftar error validasi; program yang tidak ditemukan menghasilkan `404`.

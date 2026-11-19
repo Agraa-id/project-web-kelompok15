@@ -80,4 +80,32 @@ class ProgramCrudTest extends TestCase
             'deskripsi' => 'Deskripsi program.',
         ])->assertSessionHasErrors('nama');
     }
+
+    public function test_program_description_is_required(): void
+    {
+        $this->post(route('programs.store'), [
+            'nama' => 'Program baru',
+            'deskripsi' => '',
+        ])->assertSessionHasErrors('deskripsi');
+    }
+
+    public function test_program_update_validation_is_applied(): void
+    {
+        $program = Program::create([
+            'nama' => 'Nama lama',
+            'deskripsi' => 'Deskripsi lama.',
+        ]);
+
+        $this->put(route('programs.update', $program), [
+            'nama' => str_repeat('A', 121),
+            'deskripsi' => '',
+        ])
+            ->assertSessionHasErrors(['nama', 'deskripsi']);
+    }
+
+    public function test_create_route_opens_program_index(): void
+    {
+        $this->get(route('programs.create'))
+            ->assertRedirect(route('programs.index'));
+    }
 }

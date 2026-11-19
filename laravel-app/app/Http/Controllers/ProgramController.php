@@ -19,6 +19,11 @@ class ProgramController extends Controller
         return view('programs.index', compact('programs'));
     }
 
+    public function create(): RedirectResponse
+    {
+        return redirect()->route('programs.index');
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
