@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Program;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -17,7 +18,8 @@ class ProgramApiTest extends TestCase
             'deskripsi' => 'Periksa rem dan ganti oli.',
         ]);
 
-        $this->getJson('/api/programs')
+        $this->withHeaders($this->authorizationHeaders())
+            ->getJson('/api/programs')
             ->assertOk()
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.nama', 'Servis rutin');
@@ -25,10 +27,11 @@ class ProgramApiTest extends TestCase
 
     public function test_api_creates_program(): void
     {
-        $this->postJson('/api/programs', [
-            'nama' => 'Ganti oli',
-            'deskripsi' => 'Ganti oli mesin setiap 2.000 km.',
-        ])
+        $this->withHeaders($this->authorizationHeaders())
+            ->postJson('/api/programs', [
+                'nama' => 'Ganti oli',
+                'deskripsi' => 'Ganti oli mesin setiap 2.000 km.',
+            ])
             ->assertCreated()
             ->assertJsonPath('data.nama', 'Ganti oli');
 
@@ -44,7 +47,8 @@ class ProgramApiTest extends TestCase
             'deskripsi' => 'Pemeriksaan awal.',
         ]);
 
-        $this->getJson("/api/programs/{$program->id}")
+        $this->withHeaders($this->authorizationHeaders())
+            ->getJson("/api/programs/{$program->id}")
             ->assertOk()
             ->assertJsonPath('data.nama', 'Servis awal');
     }
@@ -56,16 +60,20 @@ class ProgramApiTest extends TestCase
             'deskripsi' => 'Deskripsi lama.',
         ]);
 
-        $this->putJson("/api/programs/{$program->id}", [
-            'nama' => 'Nama baru',
-            'deskripsi' => 'Deskripsi baru.',
-        ])
+        $headers = $this->authorizationHeaders();
+
+        $this->withHeaders($headers)
+            ->putJson("/api/programs/{$program->id}", [
+                'nama' => 'Nama baru',
+                'deskripsi' => 'Deskripsi baru.',
+            ])
             ->assertOk()
             ->assertJsonPath('data.nama', 'Nama baru');
 
-        $this->patchJson("/api/programs/{$program->id}", [
-            'nama' => 'Nama hasil patch',
-        ])
+        $this->withHeaders($headers)
+            ->patchJson("/api/programs/{$program->id}", [
+                'nama' => 'Nama hasil patch',
+            ])
             ->assertOk()
             ->assertJsonPath('data.nama', 'Nama hasil patch')
             ->assertJsonPath('data.deskripsi', 'Deskripsi baru.');
@@ -78,7 +86,8 @@ class ProgramApiTest extends TestCase
             'deskripsi' => 'Data yang akan dihapus.',
         ]);
 
-        $this->deleteJson("/api/programs/{$program->id}")
+        $this->withHeaders($this->authorizationHeaders())
+            ->deleteJson("/api/programs/{$program->id}")
             ->assertOk();
 
         $this->assertDatabaseMissing('programs', ['id' => $program->id]);
@@ -86,17 +95,42 @@ class ProgramApiTest extends TestCase
 
     public function test_api_rejects_invalid_program(): void
     {
-        $this->postJson('/api/programs', [
-            'nama' => '',
-            'deskripsi' => '',
-        ])
+        $this->withHeaders($this->authorizationHeaders())
+            ->postJson('/api/programs', [
+                'nama' => '',
+                'deskripsi' => '',
+            ])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['nama', 'deskripsi']);
     }
 
     public function test_api_returns_not_found_for_unknown_program(): void
     {
-        $this->getJson('/api/programs/999999')
+        $this->withHeaders($this->authorizationHeaders())
+            ->getJson('/api/programs/999999')
             ->assertNotFound();
+    }
+
+    private function authorizationHeaders(): array
+    {
+        config([
+            'jwt.secret' => bin2hex(random_bytes(32)),
+            'jwt.issuer' => config('app.url'),
+        ]);
+
+        $user = User::create([
+            'name' => 'MotoCare Tester',
+            'email' => 'tester@example.test',
+            'password' => 'secure-password',
+        ]);
+
+        $response = $this->postJson('/api/login', [
+            'email' => $user->email,
+            'password' => 'secure-password',
+        ])->assertOk();
+
+        return [
+            'Authorization' => 'Bearer '.$response->json('access_token'),
+        ];
     }
 }

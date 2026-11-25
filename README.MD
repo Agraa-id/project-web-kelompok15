@@ -113,3 +113,7 @@ Aplikasi Laravel juga menyediakan REST API program pada prefix `/api/programs`:
 - `DELETE /api/programs/{id}` — menghapus program.
 
 Data `nama` wajib dan maksimal 120 karakter. Data `deskripsi` wajib dan maksimal 2000 karakter. Request tidak valid menghasilkan status HTTP `422` beserta daftar error validasi; program yang tidak ditemukan menghasilkan `404`.
+
+## Week 11 — JWT MotoCare API
+
+Week 11 menambahkan login JWT dan melindungi endpoint Program API MotoCare. Setup, contoh request, serta test tersedia di [`Week 11/README.md`](./Week%2011/README.md).
