@@ -143,6 +143,34 @@ h1 {
     resize: vertical;
 }
 
+.program-form input[type="file"] {
+    padding: 9px;
+}
+
+.field-hint {
+    color: #71818b;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+.current-image {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    color: #334955;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.program-image {
+    width: 140px;
+    height: 100px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #f4f7f8;
+    object-fit: cover;
+}
+
 .program-form input:focus,
 .program-form textarea:focus {
     border-color: #27866e;
@@ -202,6 +230,7 @@ h1 {
 }
 
 .program-copy {
+    flex: 1;
     min-width: 0;
 }
 

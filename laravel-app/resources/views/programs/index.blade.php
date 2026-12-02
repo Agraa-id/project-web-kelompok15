@@ -32,7 +32,7 @@
             </div>
         </div>
 
-        <form action="{{ route('programs.store') }}" method="POST" class="program-form">
+        <form action="{{ route('programs.store') }}" method="POST" enctype="multipart/form-data" class="program-form">
             @csrf
             <label>
                 Nama program
@@ -41,6 +41,11 @@
             <label>
                 Deskripsi
                 <textarea name="deskripsi" rows="3" maxlength="2000" required>{{ old('deskripsi') }}</textarea>
+            </label>
+            <label>
+                Gambar program
+                <input type="file" name="image" accept="image/*" required>
+                <small class="field-hint">Format gambar, maksimal 2 MB.</small>
             </label>
             <button class="button button-primary" type="submit">Simpan program</button>
         </form>
@@ -57,6 +62,9 @@
 
         @forelse ($programs as $program)
             <article class="program-card">
+                @if ($program->image)
+                    <img class="program-image" src="{{ asset('storage/' . $program->image) }}" alt="{{ $program->nama }}">
+                @endif
                 <div class="program-copy">
                     <h3>{{ $program->nama }}</h3>
                     <p>{{ $program->deskripsi }}</p>

@@ -21,7 +21,7 @@
     @endif
 
     <section class="panel">
-        <form action="{{ route('programs.update', $program) }}" method="POST" class="program-form">
+        <form action="{{ route('programs.update', $program) }}" method="POST" enctype="multipart/form-data" class="program-form">
             @csrf
             @method('PUT')
             <label>
@@ -31,6 +31,17 @@
             <label>
                 Deskripsi
                 <textarea name="deskripsi" rows="5" maxlength="2000" required>{{ old('deskripsi', $program->deskripsi) }}</textarea>
+            </label>
+            @if ($program->image)
+                <div class="current-image">
+                    <span>Gambar saat ini</span>
+                    <img class="program-image" src="{{ asset('storage/' . $program->image) }}" alt="{{ $program->nama }}">
+                </div>
+            @endif
+            <label>
+                Ganti gambar <small class="field-hint">(opsional)</small>
+                <input type="file" name="image" accept="image/*">
+                <small class="field-hint">Format gambar, maksimal 2 MB. Kosongkan jika tidak ingin mengganti.</small>
             </label>
             <div class="form-actions">
                 <button class="button button-primary" type="submit">Simpan perubahan</button>

@@ -88,10 +88,13 @@ composer install
 Copy-Item .env.example .env
 php artisan key:generate
 php artisan migrate
+php artisan storage:link
 php artisan serve
 ```
 
 Laravel menggunakan database MySQL `motocare_laravel`, terpisah dari database `motocare` milik aplikasi PHP yang sudah ada. Pastikan server MySQL aktif, database tersebut sudah dibuat, dan sesuaikan `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, serta `DB_PASSWORD` di `.env` dengan akun lokalmu. Migration Laravel hanya dijalankan pada database terpisah ini.
+
+Form tambah program menerima gambar wajib berformat gambar dengan ukuran maksimal 2 MB. Gambar disimpan pada disk `public` di `storage/app/public/programs`, sedangkan database menyimpan path-nya. `php artisan storage:link` membuat URL publik `/storage` agar gambar tampil pada daftar program; saat mengubah program, gambar dapat diganti atau dibiarkan tetap.
 
 Buat database kosong untuk Laravel sebelum migration, misalnya dari MySQL/phpMyAdmin:
 
@@ -117,3 +120,7 @@ Data `nama` wajib dan maksimal 120 karakter. Data `deskripsi` wajib dan maksimal
 ## Week 11 — JWT MotoCare API
 
 Week 11 menambahkan login JWT dan melindungi endpoint Program API MotoCare. Setup, contoh request, serta test tersedia di [`Week 11/README.md`](./Week%2011/README.md).
+
+## Week 12 — File Storage & File Upload
+
+Implementasi upload gambar program tersedia di [`Week 12/README.md`](./Week%2012/README.md); kode Laravel tetap berada di struktur `laravel-app`.
