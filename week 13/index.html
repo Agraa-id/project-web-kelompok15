@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10233f">
+    <title>MotoCare · API Integration</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="MotoCare beranda">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>MotoCare<span class="brand-caption">PROGRAM MANAGER</span></span>
+        </a>
+        <span class="connection"><span class="connection-dot"></span> Laravel REST API</span>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">WEEK 13 · FULL-STACK INTEGRATION</p>
+        <h1>Program, terhubung.</h1>
+        <p>Kelola program MotoCare melalui REST API Laravel dengan autentikasi JWT.</p>
+      </section>
+
+      <section class="panel setup-panel" aria-labelledby="setup-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">KONEKSI</p>
+            <h2 id="setup-title">Hubungkan ke API</h2>
+          </div>
+          <span class="tag">CORS + Bearer JWT</span>
+        </div>
+        <label for="apiUrl">Alamat API</label>
+        <input id="apiUrl" type="url" value="http://localhost:8000/api" autocomplete="url">
+        <p class="hint">Contoh: <code>http://localhost:8000/api</code></p>
+
+        <form id="loginForm" class="login-form">
+          <div class="form-grid" id="credentialFields">
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="username" required>
+            </div>
+            <div>
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" autocomplete="current-password" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" id="loginButton">Login dan muat program</button>
+            <button class="button button-secondary hidden" type="button" id="logoutButton">Keluar</button>
+          </div>
+        </form>
+        <div id="authStatus" class="notice" role="status" aria-live="polite">Masuk dengan akun Laravel untuk mulai menggunakan API.</div>
+      </section>
+
+      <section id="programSection" class="panel programs-panel hidden" aria-labelledby="program-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PROGRAM MOTOCARE</p>
+            <h2 id="program-title">Daftar program</h2>
+          </div>
+          <button class="button button-secondary" type="button" id="reloadButton">Muat ulang</button>
+        </div>
+
+        <form id="programForm" class="program-form">
+          <div class="form-grid">
+            <div>
+              <label for="programName">Nama program</label>
+              <input id="programName" name="nama" maxlength="120" required>
+            </div>
+            <div>
+              <label for="programDescription">Deskripsi</label>
+              <textarea id="programDescription" name="deskripsi" rows="2" maxlength="2000" required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button button-primary" type="submit" id="saveButton">Tambah program</button>
+            <button class="button button-secondary hidden" type="button" id="cancelEditButton">Batal edit</button>
+          </div>
+        </form>
+
+        <div id="programStatus" class="notice" role="status" aria-live="polite"></div>
+        <div id="programList" class="program-list" aria-live="polite"></div>
+      </section>
+
+      <footer>
+        <span>Fetch API</span><span>·</span><span>Laravel</span><span>·</span><span>JWT</span>
+        <p>Token disimpan sementara di session browser dan dihapus saat keluar.</p>
+      </footer>
+    </main>
+  </body>
+</html>
